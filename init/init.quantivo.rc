@@ -1,0 +1,7 @@
+# Quantivo device setup, installed to /vendor/etc/init.
+
+on boot
+    # Run the GPU at its top power level. Level 0 is the highest
+    # frequency; pinning min_pwrlevel there keeps DCVS from stepping down.
+    write /sys/class/kgsl/kgsl-3d0/default_pwrlevel 0
+    write /sys/class/kgsl/kgsl-3d0/min_pwrlevel 0

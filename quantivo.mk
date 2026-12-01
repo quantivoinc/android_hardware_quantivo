@@ -23,3 +23,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(QUANTIVO_PATH)/sensors/hals.conf:$(TARGET_COPY_OUT_ODM)/etc/sensors/hals.conf
+
+# Init
+PRODUCT_COPY_FILES += \
+    $(QUANTIVO_PATH)/init/init.quantivo.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.quantivo.rc
