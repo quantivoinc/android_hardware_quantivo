@@ -1,0 +1,2 @@
+# Readable by the charger domain, which leaves off-mode charging.
+ro.charger_mode_autoboot u:object_r:charger_config_prop:s0 exact bool

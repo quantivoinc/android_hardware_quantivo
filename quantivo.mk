@@ -14,6 +14,11 @@ QUANTIVO_PATH := hardware/quantivo
 PRODUCT_SOONG_NAMESPACES += \
     $(QUANTIVO_PATH)
 
+# Charger
+# Boot into Android when a charger or USB cable is attached while powered off.
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.charger_mode_autoboot=true
+
 # Hall sensor sub-HAL
 # Multihal reads /vendor/etc/sensors/hals.conf and then
 # /odm/etc/sensors/hals.conf, loading the sub-HALs from both, so the
