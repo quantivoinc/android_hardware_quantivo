@@ -1,0 +1,4 @@
+// Quantivo accessory support, shared across devices.
+// Device trees inherit quantivo.mk, which adds this namespace.
+soong_namespace {
+}

@@ -1,0 +1,25 @@
+#
+# Quantivo accessory support (Arduino Nano R4 USB HID hall sensor + fan).
+#
+# Inherit from a device tree:
+#   $(call inherit-product, hardware/quantivo/quantivo.mk)
+#
+# Requires the platform sepolicy to let hal_sensors_default read/write
+# /dev/hidraw* (sm8550 gets this from device/qcom/sepolicy_vndr), and
+# android.hardware.sensors-service.multihal as the sensors HAL.
+#
+
+QUANTIVO_PATH := hardware/quantivo
+
+PRODUCT_SOONG_NAMESPACES += \
+    $(QUANTIVO_PATH)
+
+# Hall sensor sub-HAL
+# Multihal reads /vendor/etc/sensors/hals.conf and then
+# /odm/etc/sensors/hals.conf, loading the sub-HALs from both, so the
+# device's vendor copy stays stock.
+PRODUCT_PACKAGES += \
+    sensors.hall
+
+PRODUCT_COPY_FILES += \
+    $(QUANTIVO_PATH)/sensors/hals.conf:$(TARGET_COPY_OUT_ODM)/etc/sensors/hals.conf
