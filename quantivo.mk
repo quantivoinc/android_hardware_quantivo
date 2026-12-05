@@ -32,3 +32,20 @@ PRODUCT_COPY_FILES += \
 # Init
 PRODUCT_COPY_FILES += \
     $(QUANTIVO_PATH)/init/init.quantivo.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.quantivo.rc
+
+# Kiosk mode
+PRODUCT_PACKAGES += \
+    QuantivoKiosk \
+    QuantivoKioskSettingsProvider
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.quantivo.kiosk=1 \
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.adb.tcp.port=5555
+
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    persist.service.adb.enable=1 \
+    persist.sys.usb.config=adb
+endif

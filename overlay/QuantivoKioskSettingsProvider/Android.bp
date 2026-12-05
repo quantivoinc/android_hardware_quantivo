@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "QuantivoKioskSettingsProvider",
+    product_specific: true,
+}
