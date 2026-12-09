@@ -1,0 +1,20 @@
+// Binacular (Unity) app, preinstalled and granted CAMERA/location by default.
+android_app_import {
+    name: "Binacular",
+    apk: "Binacular.apk",
+    // Soong must re-sign: it rewrites the APK to store JNI libs uncompressed.
+    default_dev_cert: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    required: ["com.urubah.binacular_default-permissions"],
+}
+
+prebuilt_etc {
+    name: "com.urubah.binacular_default-permissions",
+    src: "com.urubah.binacular_default-permissions.xml",
+    sub_dir: "default-permissions",
+    filename_from_src: true,
+    product_specific: true,
+}

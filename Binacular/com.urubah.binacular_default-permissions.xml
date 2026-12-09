@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grant runtime permissions to the preinstalled Binacular app. -->
+<exceptions>
+    <exception package="com.urubah.binacular">
+        <permission name="android.permission.CAMERA" fixed="true"/>
+        <permission name="android.permission.ACCESS_FINE_LOCATION" fixed="true"/>
+        <permission name="android.permission.ACCESS_COARSE_LOCATION" fixed="true"/>
+
+        <permission name="android.permission.RECORD_AUDIO" fixed="true"/>
+        <permission name="android.permission.ACCESS_LOCAL_NETWORK" fixed="true"/>
+        <permission name="android.permission.NEARBY_WIFI_DEVICES" fixed="true"/>
+        <permission name="android.permission.BLUETOOTH_CONNECT" fixed="true"/>
+        <permission name="android.permission.BLUETOOTH_SCAN" fixed="true"/>
+        <permission name="android.permission.POST_NOTIFICATIONS" fixed="true"/>
+        <permission name="android.permission.READ_MEDIA_IMAGES" fixed="true"/>
+        <permission name="android.permission.READ_MEDIA_VIDEO" fixed="true"/>
+    </exception>
+</exceptions>
