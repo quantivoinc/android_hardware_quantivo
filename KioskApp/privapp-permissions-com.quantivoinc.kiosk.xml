@@ -2,5 +2,6 @@
 <permissions>
     <privapp-permissions package="com.quantivoinc.kiosk">
         <permission name="android.permission.STATUS_BAR" />
+        <permission name="android.permission.MANAGE_USB" />
     </privapp-permissions>
 </permissions>
