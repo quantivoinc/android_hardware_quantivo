@@ -44,6 +44,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.quantivo.kiosk=1 \
+    persist.wm.debug.spoof_display=2160x3840
 
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.adb.tcp.port=5555
