@@ -3,5 +3,6 @@
     <privapp-permissions package="com.quantivoinc.kiosk">
         <permission name="android.permission.STATUS_BAR" />
         <permission name="android.permission.MANAGE_USB" />
+        <permission name="android.permission.MODIFY_USER_PREFERRED_DISPLAY_MODE" />
     </privapp-permissions>
 </permissions>
