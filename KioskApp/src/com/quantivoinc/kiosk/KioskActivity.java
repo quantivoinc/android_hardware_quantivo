@@ -11,10 +11,9 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
-import android.widget.TextView;
 
 /**
- * Placeholder kiosk host. Replace the content view with the real kiosk UI.
+ * Kiosk host: a blank black screen (see KioskTheme) that launches the target app.
  * System-level locking (status bar, nav bar, keys) is enforced by the ROM
  * when ro.quantivo.kiosk=1; this activity only keeps itself immersive.
  */
@@ -41,10 +40,6 @@ public class KioskActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        TextView v = new TextView(this);
-        v.setText(R.string.app_name);
-        v.setTextSize(32);
-        setContentView(v);
     }
 
     @Override
