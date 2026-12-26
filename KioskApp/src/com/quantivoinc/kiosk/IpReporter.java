@@ -32,6 +32,8 @@ final class IpReporter {
     private final HandlerThread mThread = new HandlerThread("KioskIpReporter");
     private Handler mHandler;
     private byte[] mIp = new byte[4];
+    private byte[] mWifiIp = new byte[4];
+    private byte[] mEthernetIp = new byte[4];
 
     private final Runnable mSend = new Runnable() {
         @Override
@@ -46,6 +48,24 @@ final class IpReporter {
         mContext = context;
     }
 
+    private void selectIp() {
+        byte[] ip;
+
+        if (!isZeroIp(mWifiIp)) {
+            ip = mWifiIp;
+        } else {
+            ip = mEthernetIp;
+        }
+
+        update(ip);
+    }
+
+    private boolean isZeroIp(byte[] ip) {
+        return ip == null || ip.length != 4
+                || (ip[0] == 0 && ip[1] == 0
+                && ip[2] == 0 && ip[3] == 0);
+    }
+
     void start() {
         mThread.start();
         mHandler = new Handler(mThread.getLooper());
@@ -53,23 +73,38 @@ final class IpReporter {
         ConnectivityManager cm = mContext.getSystemService(ConnectivityManager.class);
         NetworkRequest request = new NetworkRequest.Builder()
                 .addTransportType(NetworkCapabilities.TRANSPORT_ETHERNET)
+                .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
                 .build();
         cm.registerNetworkCallback(request, new ConnectivityManager.NetworkCallback() {
             @Override
             public void onLinkPropertiesChanged(Network network, LinkProperties lp) {
+                NetworkCapabilities caps = cm.getNetworkCapabilities(network);
+
+                if (caps == null) {
+                    return;
+                }
+
                 byte[] ip = new byte[4];
+
                 for (LinkAddress la : lp.getLinkAddresses()) {
                     if (la.getAddress() instanceof Inet4Address) {
                         ip = la.getAddress().getAddress();
                         break;
                     }
                 }
-                update(ip);
+
+                if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+                    mWifiIp = ip;
+                } else if (caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) {
+                    mEthernetIp = ip;
+                }
+
+                selectIp();
             }
 
             @Override
             public void onLost(Network network) {
-                update(new byte[4]);
+                NetworkCapabilities caps = cm.getNetworkCapabilities(network);
             }
         }, mHandler);
 
