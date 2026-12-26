@@ -1,0 +1,27 @@
+prebuilt_etc {
+    name: "privapp-permissions-ar-wifi",
+
+    src: "privapp-permissions-ar-wifi.xml",
+
+    filename: "privapp-permissions-ar-wifi.xml",
+
+    sub_dir: "permissions",
+}
+
+android_app {
+    name: "ArWifiProvisioner",
+
+    srcs: [
+        "src/**/*.java",
+    ],
+
+    manifest: "AndroidManifest.xml",
+
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+
+    optimize: {
+        enabled: false,
+    },
+}

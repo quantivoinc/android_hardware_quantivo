@@ -12,3 +12,5 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD += usbhid_fan.ko
 # SELinux
 # Lets the charger read ro.charger_mode_autoboot and leave off-mode charging.
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += hardware/quantivo/sepolicy/private
+
+BOARD_VENDOR_SEPOLICY_DIRS += hardware/quantivo/sepolicy/vendor
