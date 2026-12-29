@@ -2,6 +2,7 @@ package com.quantivoinc.kiosk;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -46,10 +47,14 @@ public class KioskActivity extends Activity {
     protected void onResume() {
         super.onResume();
         hideSystemBars();
-        // The kiosk is HOME: whenever it is in front, Binacular is not running in front
-        // (boot, exit, crash), so start it.
+
         mHandler.removeCallbacks(mLaunchTarget);
-        mHandler.postDelayed(mLaunchTarget, FIRST_DELAY_MS);
+
+        if (isTargetPackageInstalled()) {
+            mHandler.postDelayed(mLaunchTarget, FIRST_DELAY_MS);
+        } else {
+            Log.i(TAG, TARGET_PACKAGE + " is not installed. Staying in kiosk.");
+        }
     }
 
     @Override
@@ -59,14 +64,18 @@ public class KioskActivity extends Activity {
     }
 
     private void launchTarget() {
+        if (!isTargetPackageInstalled()) {
+            Log.w(TAG, TARGET_PACKAGE + " is not installed.");
+            mHandler.removeCallbacks(mLaunchTarget);
+            return;
+        }
+
         try {
             Intent i = new Intent(Intent.ACTION_MAIN);
             i.setClassName(TARGET_PACKAGE, TARGET_ACTIVITY);
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(i);
         } catch (RuntimeException e) {
-            // ActivityNotFoundException before user unlock (app is not direct-boot aware)
-            // or when the package is missing; the retry loop handles it.
             Log.w(TAG, "Cannot start " + TARGET_PACKAGE + ": " + e);
         }
     }
@@ -97,4 +106,13 @@ public class KioskActivity extends Activity {
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         return keyCode == KeyEvent.KEYCODE_BACK || super.onKeyDown(keyCode, event);
     }
+
+    private boolean isTargetPackageInstalled() {
+        try {
+            getPackageManager().getPackageInfo(TARGET_PACKAGE, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+    }
+}
 }
