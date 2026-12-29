@@ -38,9 +38,9 @@ PRODUCT_PACKAGES += \
     QuantivoKiosk \
     QuantivoKioskSettingsProvider
 
-PRODUCT_PACKAGES += \
-    Binacular \
-    com.urubah.binacular_default-permissions
+# PRODUCT_PACKAGES += \
+#     Binacular \
+#     com.urubah.binacular_default-permissions
 
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.quantivo.kiosk=1 \
